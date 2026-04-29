@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Safety Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="#22c55e" stroke-width="3"/>
+                    <path d="M20 10V20L26 26" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <h1>URL Safety Checker</h1>
+            </div>
+            <p class="subtitle">Analyze URLs for potential security risks</p>
+        </header>
+
+        <!-- Main Form -->
+        <main class="main-content">
+            <div class="input-section">
+                <form id="urlForm" class="url-form">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="urlInput" 
+                            name="url" 
+                            placeholder="Enter URL to check (e.g., https://example.com)"
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit" id="analyzeBtn">
+                            <span class="btn-text">Analyze URL</span>
+                            <span class="btn-loading" style="display: none;">
+                                <svg class="spinner" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4"/>
+                                </svg>
+                                Analyzing...
+                            </span>
+                        </button>
+                    </div>
+                    <p class="input-hint">URL must start with http:// or https://</p>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <!-- Classification Card -->
+                <div class="result-card classification-card">
+                    <div class="classification-header">
+                        <div class="classification-icon" id="classificationIcon">
+                            <!-- Icon will be inserted by JS -->
+                        </div>
+                        <div class="classification-info">
+                            <h2 id="classificationText">Safe</h2>
+                            <p id="riskLevelText">Low Risk</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Score Meter -->
+                    <div class="score-section">
+                        <div class="score-header">
+                            <span>Risk Score</span>
+                            <span id="scoreValue">85/100</span>
+                        </div>
+                        <div class="score-bar-container">
+                            <div id="scoreBar" class="score-bar" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reasons Card -->
+                <div class="result-card reasons-card">
+                    <h3>Analysis Details</h3>
+                    <ul id="reasonsList" class="reasons-list">
+                        <!-- Reasons will be inserted by JS -->
+                    </ul>
+                </div>
+
+                <!-- Warnings Card -->
+                <div id="warningsCard" class="result-card warnings-card" style="display: none;">
+                    <h3>⚠️ Warnings</h3>
+                    <ul id="warningsList" class="warnings-list">
+                        <!-- Warnings will be inserted by JS -->
+                    </ul>
+                </div>
+
+                <!-- Timestamp -->
+                <div class="timestamp">
+                    <p>Analyzed at: <span id="timestampText">--</span></p>
+                </div>
+            </div>
+
+            <!-- Error Section -->
+            <div id="errorSection" class="error-section" style="display: none;">
+                <div class="error-card">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="#ef4444" stroke-width="2"/>
+                        <path d="M12 8V12M12 16H12.01" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <p id="errorText">An error occurred</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🔒 This tool uses rule-based analysis. Always verify URLs manually for critical operations.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
